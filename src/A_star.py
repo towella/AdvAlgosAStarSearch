@@ -1,4 +1,5 @@
 import math
+import heapq
 
 # Takes a grid, start cell and target cell. Finds approximate shortest path and returns path of points
 def A_Star_Search(grid:list[str], start: tuple[int, int], target: tuple[int, int]) -> list[tuple[int, int]]:
@@ -13,7 +14,7 @@ def A_Star_Search(grid:list[str], start: tuple[int, int], target: tuple[int, int
     F Cost: G + H
 
     Create open and closed lists
-    Closed contains start node with F = 0
+    Open contains start node
 
     While open not empty
         Find node with smallest F in open (called q)
@@ -22,7 +23,7 @@ def A_Star_Search(grid:list[str], start: tuple[int, int], target: tuple[int, int
         For each neighbour
             If neighbour is target, halt and traceback path by parents to start
             Compute G, H and F for neighbour
-                G = q.g + distance(neighbour, q)   diagonal move = 1.4 * 10 = 14, cardinal move = 1 * 10 = 10
+                G = q.g + distance(neighbour, q)   diagonal move = 1.4, cardinal move = 1
                 H = straight line distance
                 F = G + H
             Check neighbour is not overlapping another node in open or closed with lower F, if it is, skip
@@ -30,14 +31,105 @@ def A_Star_Search(grid:list[str], start: tuple[int, int], target: tuple[int, int
         Move q to closed
     '''
     # neighbours includes cardinal and diagonal neighbour offsets
-    cardinal_neighbours = [(1, 0), (0, 1), (-1, 0), (0, -1)]
-    diagonal_neighbours = [(1, 1), (1, -1), (-1, 1), (-1, -1)]
-    open = []
+    neighbours = [(1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
+    # use min-heap for fast access to smallest F node
+    open = [PathNode(start, 0, target, None)]
+    heapq.heapify(open)
     closed = []
 
-    return ['']
+    while open:
+        q: PathNode = heapq.heappop(open)
+        for offset in neighbours:
+            # create neighbour
 
+            pos = (q.x() + offset[0], q.y() + offset[1])
+            # skip neighbour if not within grid or is a wall in the grid
+            if not coordinate_in_grid(grid, pos) or grid[pos[1]][pos[0]] == '#':
+                continue
+
+            g = q.get_g()
+            # add g movement depending on cardinal or diagonal move
+            g += 1.4 if abs(offset[0]) + abs(offset[1]) == 2 else 1
+            n = PathNode(pos, g, target, q)
+
+            # return if target found
+            if target == n.get_pos():
+                return trace_path(n)
+            # check open and closed for duplicates then add n to open
+            else:
+                found = False
+                for node in open:
+                    if node.get_pos() == n.get_pos():
+                        found = True
+                        break
+                if not found:
+                    for node in closed:
+                        if node.get_pos() == n.get_pos():
+                            found = True
+                            break
+                if not found:
+                    heapq.heappush(open, n)
+        closed.append(q)
+
+
+def coordinate_in_grid(grid:list[str], point:tuple[int, int]) -> bool:
+    return 0 <= point[0] < len(grid[0]) and 0 <= point[1] < len(grid)
+
+def trace_path(path_end: PathNode) -> list[tuple[int, int]]:
+    path: list[tuple[int, int]] = [path_end.get_pos()]
+    while path_end.get_parent() != None:
+        path.append(path_end.get_parent().get_pos())
+        path_end = path_end.get_parent()
+    path.reverse() # path[0] is now start
+    return path
 
 class PathNode:
-    def __init__(self, pos: tuple[int, int], g_cost: int, parent:None|PathNode=None):
-        pass
+    def __init__(self, pos: tuple[int, int], g_cost: int, target:tuple[int, int], parent:None|PathNode):
+        # position
+        self._pos = pos
+
+        # parents and children
+        self._parent = parent
+        self._children = []
+
+        # calculate node costs
+        self._g = g_cost
+        self._h = self._get_distance(target)
+        self._f = self._g + self._h
+
+    # less than used for comparisons by min-heap to sort by F
+    # https://stackoverflow.com/questions/3954530/how-to-make-heapq-evaluate-the-heap-off-of-a-specific-attribute
+    def __lt__(self, other):
+        return self._f < other._f
+
+    def _get_distance(self, point: tuple[int, int]):
+        x = point[0] - self._pos[0]
+        y = point[1] - self._pos[1]
+        return math.sqrt(x**2 + y**2)
+
+    def get_pos(self):
+        return self._pos
+
+    def x(self):
+        return self._pos[0]
+
+    def y(self):
+        return self._pos[1]
+
+    def get_g(self):
+        return self._g
+
+    def get_h(self):
+        return self._h
+
+    def get_f(self):
+        return self._f
+
+    def get_parent(self):
+        return self._parent
+
+    def get_children(self):
+        return self._children
+
+    def add_child(self, node: PathNode):
+        self._children.append(node)
