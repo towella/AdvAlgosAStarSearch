@@ -15,3 +15,8 @@ An implementation of the A* search algorithm in python
 - Make sure your venv from the install is active
 - Run `python3 src/main.py`
 - If you have not created a venv or have not properly installed pygame, you will not be able to run the visualiser and will be instructed to follow the install instructions.
+
+## Visualiser
+- Click to toggle whether a cell is a wall or not
+- Drag mouse to move target
+- Right click to set cell as starting point

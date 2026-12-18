@@ -16,10 +16,7 @@ def text_grid_search() -> None:
 
         repeat = input("Generate another? (Y/n) ").lower()
 
-def generate_grid() -> list[str]:
-    width = 20
-    height = 20
-
+def generate_grid(width:int=20, height:int=20) -> list[str]:
     start = (0, 0)
     target = (0, 0)
     while start == target:
