@@ -32,10 +32,16 @@ def A_Star_Search(grid:list[str], start: tuple[int, int], target: tuple[int, int
     '''
     # neighbours includes cardinal and diagonal neighbour offsets
     neighbours = [(1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
-    # use min-heap for fast access to smallest F node
+    
+    # use min-heap for open. Allows fast access to smallest F node
     open = [PathNode(start, 0, target, None)]
     heapq.heapify(open)
-    closed = []
+    
+    # use hash map for closed. Allows fast checking if cell is open or closed (requires memory trade off)
+    closed = {}
+    for y in range(len(grid)):
+        for x in range(len(grid[0])):
+            closed[(x, y)] = False
 
     while open:
         q: PathNode = heapq.heappop(open)
@@ -58,18 +64,18 @@ def A_Star_Search(grid:list[str], start: tuple[int, int], target: tuple[int, int
             # check open and closed for duplicates then add n to open
             else:
                 found = False
-                for node in open:
-                    if node.get_pos() == n.get_pos():
-                        found = True
-                        break
-                if not found:
-                    for node in closed:
+                # no looping required!
+                if closed[n.get_pos()]:
+                    found = True
+                else:
+                    for node in open:
                         if node.get_pos() == n.get_pos():
                             found = True
                             break
                 if not found:
                     heapq.heappush(open, n)
-        closed.append(q)
+        closed[q.get_pos()] = True
+    return [] # no path is possible
 
 
 def coordinate_in_grid(grid:list[str], point:tuple[int, int]) -> bool:
