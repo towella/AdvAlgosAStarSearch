@@ -50,7 +50,7 @@ def A_star_search(grid:list[str], start: tuple[int, int], target: tuple[int, int
 
             pos = (q.x() + offset[0], q.y() + offset[1])
             # skip neighbour if not within grid or is a wall in the grid
-            if not coordinate_in_grid(grid, pos) or grid[pos[1]][pos[0]] == '#':
+            if not coordinate_in_grid(grid, pos) or grid[pos[1]][pos[0]] == '⎕':
                 continue
 
             g = q.get_g()

@@ -9,7 +9,6 @@ def text_grid_search() -> None:
         grid = generate_grid()
 
         # call A* search on given grid
-        print_grid(grid)
         start = get_grid_char(grid, 'S')
         target = get_grid_char(grid, 'T')
         path = A_star_search(grid, start, target)
@@ -36,7 +35,7 @@ def generate_grid() -> list[str]:
             elif (x, y) == target:
                 row += 'T'
             else:
-                row += '#' if random.randint(1, 10) <= 3 else '.'
+                row += '⎕' if random.randint(1, 10) <= 3 else ' '
         grid.append(row)
     return grid
 
@@ -45,7 +44,8 @@ def generate_grid() -> list[str]:
 def print_grid(grid:list[str], path:list[tuple[int, int]]=[]) -> None:
     for y in range(len(grid)):
         for x in range(len(grid[0])):
-            if (x, y) in path:
+            # prevent overwriting start and end locations
+            if (x, y) in path and grid[y][x] not in "ST":
                 print('x', end='')
             else:
                 print(grid[y][x], end='')
