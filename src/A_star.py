@@ -2,7 +2,7 @@ import math
 import heapq
 
 # Takes a grid, start cell and target cell. Finds approximate shortest path and returns path of points
-def A_Star_Search(grid:list[str], start: tuple[int, int], target: tuple[int, int]) -> list[tuple[int, int]]:
+def A_star_search(grid:list[str], start: tuple[int, int], target: tuple[int, int]) -> list[tuple[int, int]]:
     '''
     G Cost: Move cost from starting node
         Dynamic programming approach: G = parent.g + move from parent
@@ -55,7 +55,7 @@ def A_Star_Search(grid:list[str], start: tuple[int, int], target: tuple[int, int
 
             g = q.get_g()
             # add g movement depending on cardinal or diagonal move
-            g += 1.4 if abs(offset[0]) + abs(offset[1]) == 2 else 1
+            g += 1.41 if abs(offset[0]) + abs(offset[1]) == 2 else 1
             n = PathNode(pos, g, target, q)
 
             # return if target found

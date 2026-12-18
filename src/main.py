@@ -1,35 +1,17 @@
-from A_star import A_Star_Search
+from text_grid import text_grid_search
+from visual_grid import visual_grid_search
+from test import run_tests
 
-grid = [
-    '#######',
-    '#T.....',
-    '####.##',
-    '...#..#',
-    'S......']
+print("\nThis project offers a text based grid and a visual grid for searching.")
+print("Choose your grid type (v = visual, t = text, e = run tests)")
+cmd = input("> ").lower()
 
-
-# prints the grid line by line indicating the path if given
-def print_grid(grid:list[str], path:list[tuple[int, int]]=[]):
-    for y in range(len(grid)):
-        for x in range(len(grid[0])):
-            if (x, y) in path:
-                print('x', end='')
-            else:
-                print(grid[y][x], end='')
-        print()
-    print()
-
-# finds the first appearance of a character in the grid
-def get_grid_point(grid:list[str], char:str):
-    for y in range(len(grid)):
-        for x in range(len(grid[y])):
-            if grid[y][x] == char:
-                return (x, y)
-    raise ValueError(f"No '{char}' position provided in grid")
-
-# call A* search on given grid
-print_grid(grid)
-start = get_grid_point(grid, 'S')
-target = get_grid_point(grid, 'T')
-path = A_Star_Search(grid, start, target)
-print_grid(grid, path)
+if cmd in ['v', "visual"]:
+    print("Visual selected...")
+    visual_grid_search()
+elif cmd == 'e' or "test" in cmd:
+    print("Running tests...\n")
+    run_tests()
+else:
+    print("Text selected...\n")
+    text_grid_search()
