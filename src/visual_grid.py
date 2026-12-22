@@ -22,8 +22,8 @@ def create_window_and_main_loop() -> None:
     pygame.init()
     clock = pygame.time.Clock()
 
-    screen_width = 200
-    screen_height = 100
+    screen_width = 500
+    screen_height = 300
     scaling_factor = 2
     fps_cap = 60
     cell_size = 10
