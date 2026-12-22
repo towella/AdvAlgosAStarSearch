@@ -16,6 +16,7 @@ def text_grid_search() -> None:
 
         repeat = input("Generate another? (Y/n) ").lower()
 
+# creates a randomly generated grid with walls, a start and a target
 def generate_grid(width:int=20, height:int=20) -> list[str]:
     start = (0, 0)
     target = (0, 0)
@@ -35,7 +36,6 @@ def generate_grid(width:int=20, height:int=20) -> list[str]:
                 row += '⎕' if random.randint(1, 10) <= 3 else ' '
         grid.append(row)
     return grid
-
 
 # prints the grid line by line indicating the path if given
 def print_grid(grid:list[str], path:list[tuple[int, int]]=[]) -> None:

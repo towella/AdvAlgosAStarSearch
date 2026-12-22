@@ -6,6 +6,7 @@ print("\nThis project offers a text based grid and a visual grid for searching."
 print("Choose your grid type (v = visual, t = text, e = run tests)")
 cmd = input("> ").lower()
 
+# menu options
 if cmd in ['v', "visual"]:
     print("Visual selected...")
     visual_grid_search()

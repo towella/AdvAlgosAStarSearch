@@ -1,5 +1,6 @@
 import math
 import heapq
+# import random
 
 # Takes a grid, start cell and target cell. Finds approximate shortest path and returns path of points
 def A_star_search(grid:list[str], start: tuple[int, int], target: tuple[int, int]) -> list[tuple[int, int]]:
@@ -64,7 +65,7 @@ def A_star_search(grid:list[str], start: tuple[int, int], target: tuple[int, int
             # check open and closed for duplicates then add n to open
             else:
                 found = False
-                # no looping required!
+                # no looping required (which is why we do it first)!
                 if closed[n.get_pos()]:
                     found = True
                 else:
@@ -81,6 +82,7 @@ def A_star_search(grid:list[str], start: tuple[int, int], target: tuple[int, int
 def coordinate_in_grid(grid:list[str], point:tuple[int, int]) -> bool:
     return 0 <= point[0] < len(grid[0]) and 0 <= point[1] < len(grid)
 
+# traces the final path from the target back to the start via the parents of each node
 def trace_path(path_end: PathNode) -> list[tuple[int, int]]:
     path: list[tuple[int, int]] = [path_end.get_pos()]
     while path_end.get_parent() != None:
@@ -101,7 +103,7 @@ class PathNode:
         # calculate node costs
         self._g = g_cost
         self._h = self._get_distance(target)
-        self._f = self._g + self._h
+        self._f = self._g + self._h # + random.randint(-50, 50)   # We can do cool stuff adding random numbers to the F value...
 
     # less than used for comparisons by min-heap to sort by F
     # https://stackoverflow.com/questions/3954530/how-to-make-heapq-evaluate-the-heap-off-of-a-specific-attribute

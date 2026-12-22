@@ -1,3 +1,4 @@
+# handle error if no pygame module found
 access_pygame = True
 try:
     import pygame
@@ -20,20 +21,21 @@ def create_window_and_main_loop() -> None:
     # General setup
     pygame.init()
     clock = pygame.time.Clock()
-    #pygame.mouse.set_visible(False)
 
-    screen_width = 500
-    screen_height = 300
+    screen_width = 200
+    screen_height = 100
     scaling_factor = 2
     fps_cap = 60
     cell_size = 10
 
+    # window setup
     window = pygame.display.set_mode((int(screen_width * scaling_factor), int(screen_height * scaling_factor)), pygame.RESIZABLE | pygame.DOUBLEBUF | pygame.SCALED, vsync=True)
     screen = pygame.Surface((screen_width, screen_height))  # the display surface, re-scaled and blit to the window in main loop
     pygame.display.set_caption('A* Search Demo | Andrew Towell, Adv Algos')
 
     searcher = VisualSearch(screen, screen_width, screen_height, cell_size)
 
+    # Main loop
     click = False
     r_click = False
     run = True
@@ -77,6 +79,7 @@ def create_window_and_main_loop() -> None:
         pygame.display.update()
         clock.tick(fps_cap)
 
+# class for handling the visual search grid, path and use of A*
 class VisualSearch:
     def __init__(self, screen:pygame.Surface, width:int, height:int, cell_size:int):
         self.screen_surface = screen
@@ -87,6 +90,7 @@ class VisualSearch:
         self.start = get_grid_char(self.grid, 'S')
         self.path = []
 
+    # converts the coordinates of the mouse on the screen into coordinates on the grid
     def mouse_cell(self, mouse_pos: tuple[int, int]) -> tuple[int, int]:
         return (int(mouse_pos[0] / self.cell_size), 
                 int(mouse_pos[1] / self.cell_size))
@@ -118,9 +122,9 @@ class VisualSearch:
                 rect.x = x * self.cell_size
                 rect.y = y * self.cell_size
                 if (x, y) == self.start:
-                    pygame.draw.rect(self.screen_surface, 'red', rect)
-                elif (x, y) == mouse_cell:
                     pygame.draw.rect(self.screen_surface, 'green', rect)
+                elif (x, y) == mouse_cell:
+                    pygame.draw.rect(self.screen_surface, 'red', rect)
                 elif self.grid[y][x] == '⎕':
                     pygame.draw.rect(self.screen_surface, 'black', rect)
 
